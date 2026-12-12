@@ -25,12 +25,9 @@ workflow, and show how AI redefines the BA role instead of replacing it.
 | Task | Deliverable |
 | --- | --- |
 | A. Requirements extraction prototype | [The live demo](https://amadursinsight.vercel.app) |
-| B. AS-IS and TO-BE workflow | [`process-maps.html`](docs/old-session/process-maps.html) |
-| C. Human-in-the-loop safeguards | [`safeguard-protocol.html`](docs/old-session/safeguard-protocol.html) |
-| D. BA reskilling strategy | [`reskilling-brief.html`](docs/old-session/reskilling-brief.html) |
-
-GitHub shows the HTML files as code. Download one and open it in a browser to
-see the finished page.
+| B. AS-IS and TO-BE workflow | [AS-IS and TO-BE process maps](https://amadursinsight.vercel.app/deliverables/process-maps.html) |
+| C. Human-in-the-loop safeguards | [Safeguard protocol](https://amadursinsight.vercel.app/deliverables/safeguard-protocol.html) |
+| D. BA reskilling strategy | [Reskilling brief](https://amadursinsight.vercel.app/deliverables/reskilling-brief.html) |
 
 ## Try it in 3 steps
 
