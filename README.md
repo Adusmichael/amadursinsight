@@ -1,4 +1,4 @@
-# AmadursInsight
+# AmadursInsight: The AI Requirements Analyst
 
 Paste raw stakeholder meeting notes (and, optionally, an existing backlog or
 ticket export), get back a structured **first-draft requirements document** —
@@ -13,11 +13,19 @@ it deliberately leaves out and why.
 
 ## Architecture
 
-A static frontend (Next.js static export) plus a small **PHP proxy** that holds
-the Anthropic API key server-side. The key is never in the browser. The proxy
-just forwards the notes to the model with a forced strict-schema tool call and
-returns the raw result; the browser repairs the ID/trace graph (`normalize`),
-which involves no secret.
+A Next.js frontend plus a small server proxy that holds the Anthropic API key.
+The key is never in the browser. The proxy forwards the notes to the model with
+a forced tool call and returns the raw result; the browser repairs the ID/trace
+graph (`normalize`), which involves no secret.
+
+The same code builds two ways:
+
+| Command | Output | Proxy | Host |
+| --- | --- | --- | --- |
+| `npm run build` | Next.js app | `src/app/api/generate/route.server.ts` | Vercel |
+| `npm run build:static` | static site in `./out` | `deploy/generate.php` | shared hosting |
+
+The two proxies must stay in step. Shared-hosting layout:
 
 ```
 public_html/
@@ -33,11 +41,7 @@ public_html/
 
 ```bash
 npm install
-npm run dev            # http://localhost:3000 — UI, editing, impact, export
-
-# to test generation locally (no PHP needed):
-node --env-file=.env.local scripts/dev-proxy.mjs        # terminal 1
-NEXT_PUBLIC_GENERATE_ENDPOINT=http://localhost:8787/generate npm run dev   # terminal 2
+npm run dev            # http://localhost:3000, including /api/generate
 ```
 
 `.env.local` (git-ignored):
@@ -52,6 +56,17 @@ ANTHROPIC_MODEL=claude-sonnet-5      # or claude-opus-5 (slower, ~2.5× cost)
 npm test        # graph + normalize logic (Vitest)
 npm run lint
 ```
+
+## Deploy to Vercel
+
+1. Import the GitHub repository in Vercel and keep the detected Next.js settings.
+2. Under **Settings → Environment Variables**, add `ANTHROPIC_API_KEY`
+   (and `ANTHROPIC_WORKSPACE_ID` / `ANTHROPIC_MODEL` if you use them).
+3. Redeploy. Every push to `master` then deploys automatically.
+
+The route allows 30 AI calls per visitor per hour. The count is kept in memory
+per server instance, so it deters casual abuse but is not a guarantee: set a
+spend limit in the Anthropic console as the hard cap.
 
 ## Deploy to shared hosting (Namecheap / cPanel)
 
@@ -75,7 +90,7 @@ Generate). Set a spend cap in the Anthropic console.
 
 ## How it works
 
-- **Extraction** — `deploy/generate.php` sends the notes to Claude with a
+- **Extraction** — the server proxy sends the notes to Claude with a
   forced, strict-schema `record_requirements` tool call.
 - **Normalisation** — `src/lib/normalize.ts` (runs in the browser) does not
   trust the model output: it regenerates all IDs in order, drops any story that
@@ -84,11 +99,30 @@ Generate). Set a spend cap in the Anthropic console.
 - **Change impact** — `src/lib/graph.ts` is pure and deterministic. Editing a
   requirement walks `derivedFrom` / `storyId` back-references and marks
   descendants `review-needed`.
+- **Build Requirements Readiness Score** — runs automatically after every
+  draft as a second, differently prompted model pass (`mode: "review"`,
+  `src/lib/review-prompt.txt` + `review-schema.json`). It reviews the whole
+  package as a senior BA would: ten weighted categories, a maturity radar,
+  build blockers with their delivery impact, severity-ranked review findings
+  (what is *missing*), questions a senior BA would ask, a senior BA opinion,
+  and, per requirement, a 0–10 score on ten quality criteria, a confidence
+  score with reasons, and a suggested rewrite with before/after scores. An
+  Executive view condenses it for PMs and sponsors. `src/lib/health.ts` does
+  not trust the model's arithmetic: the weighted 0–100 score, every status
+  band, per-requirement and after-rewrite scores, the traceability category
+  (measured from the real trace graph), vague-word detection, the severity
+  summary and the executive risk/maturity ratings are computed in code.
+  Rewrites open in the editor for a human to confirm; any edit marks the
+  review stale.
+- **AI challenge session** — an on-demand third pass (`mode: "challenge"`)
+  in which the model plays a difficult architect, tester, product owner,
+  security reviewer and senior BA, and lists the scenarios the package does
+  not cover or cannot test, each with a requirement that would close it.
 
 ## Stack
 
-Next.js (App Router, static export) · TypeScript · Tailwind CSS v4 · a PHP
-proxy. No database, no accounts — the document lives in the browser tab for one
+Next.js (App Router) · TypeScript · Tailwind CSS v4 · a server proxy (Vercel
+function or PHP). No database, no accounts — the document lives in the browser tab for one
 session. Notes are sent to Anthropic for extraction and are not stored.
 
 ---

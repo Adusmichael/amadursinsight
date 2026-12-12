@@ -7,6 +7,7 @@
  * disabled, and the app must work regardless.
  */
 
+import { REVIEW_VERSION } from "./health";
 import type { RequirementsDoc } from "./types";
 
 const KEY = "amadursinsight:draft:v1";
@@ -22,7 +23,11 @@ export function loadDraft(): RequirementsDoc | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as StoredDraft;
     if (!parsed?.doc || !Array.isArray(parsed.doc.requirements)) return null;
-    return parsed.doc;
+    const doc = parsed.doc;
+    // Reviews saved by an older version have a different shape - drop them.
+    if (doc.review && doc.review.version !== REVIEW_VERSION) doc.review = null;
+    if (doc.challenge && doc.challenge.version !== REVIEW_VERSION) doc.challenge = null;
+    return doc;
   } catch {
     return null;
   }

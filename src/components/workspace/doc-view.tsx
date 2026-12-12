@@ -74,6 +74,7 @@ function LabeledList({
 }
 
 export function DocView({ doc, handlers }: { doc: RequirementsDoc; handlers: DocHandlers }) {
+  const reviewById = new Map((doc.review?.requirementReviews ?? []).map((r) => [r.requirementId, r]));
   return (
     <div className="space-y-8">
       <Section index="00" title="Business goals" note={`${doc.businessGoals.length}`}>
@@ -95,6 +96,7 @@ export function DocView({ doc, handlers }: { doc: RequirementsDoc; handlers: Doc
             <RequirementItem
               key={requirement.id}
               requirement={requirement}
+              review={reviewById.get(requirement.id)}
               onEdit={handlers.editRequirement}
             />
           ))}

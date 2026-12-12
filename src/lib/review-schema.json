@@ -1,0 +1,474 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "rationale"
+      ],
+      "properties": {
+        "score": {
+          "type": "integer",
+          "description": "0-100"
+        },
+        "rationale": {
+          "type": "string",
+          "description": "one sentence explaining the score"
+        }
+      }
+    },
+    "criterion": {
+      "type": "integer",
+      "description": "0-10"
+    },
+    "criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clarity",
+        "completeness",
+        "consistency",
+        "unambiguity",
+        "feasibility",
+        "necessity",
+        "testability",
+        "traceability",
+        "atomicity",
+        "measurability"
+      ],
+      "properties": {
+        "clarity": {
+          "$ref": "#/$defs/criterion"
+        },
+        "completeness": {
+          "$ref": "#/$defs/criterion"
+        },
+        "consistency": {
+          "$ref": "#/$defs/criterion"
+        },
+        "unambiguity": {
+          "$ref": "#/$defs/criterion"
+        },
+        "feasibility": {
+          "$ref": "#/$defs/criterion"
+        },
+        "necessity": {
+          "$ref": "#/$defs/criterion"
+        },
+        "testability": {
+          "$ref": "#/$defs/criterion"
+        },
+        "traceability": {
+          "$ref": "#/$defs/criterion"
+        },
+        "atomicity": {
+          "$ref": "#/$defs/criterion"
+        },
+        "measurability": {
+          "$ref": "#/$defs/criterion"
+        }
+      }
+    }
+  },
+  "properties": {
+    "categoryScores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "functionalCompleteness",
+        "requirementQuality",
+        "nonFunctionalCoverage",
+        "traceability",
+        "testability",
+        "stakeholderAlignment",
+        "riskIdentification",
+        "assumptions",
+        "constraints",
+        "implementationReadiness"
+      ],
+      "properties": {
+        "functionalCompleteness": {
+          "$ref": "#/$defs/category"
+        },
+        "requirementQuality": {
+          "$ref": "#/$defs/category"
+        },
+        "nonFunctionalCoverage": {
+          "$ref": "#/$defs/category"
+        },
+        "traceability": {
+          "$ref": "#/$defs/category"
+        },
+        "testability": {
+          "$ref": "#/$defs/category"
+        },
+        "stakeholderAlignment": {
+          "$ref": "#/$defs/category"
+        },
+        "riskIdentification": {
+          "$ref": "#/$defs/category"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/category"
+        },
+        "constraints": {
+          "$ref": "#/$defs/category"
+        },
+        "implementationReadiness": {
+          "$ref": "#/$defs/category"
+        }
+      }
+    },
+    "maturity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "functional",
+        "businessRules",
+        "performance",
+        "security",
+        "accessibility",
+        "compliance",
+        "dataPrivacy",
+        "integration",
+        "reporting",
+        "errorHandling"
+      ],
+      "properties": {
+        "functional": {
+          "type": "integer",
+          "description": "0-100 maturity of this area in the package"
+        },
+        "businessRules": {
+          "type": "integer",
+          "description": "0-100 maturity of this area in the package"
+        },
+        "performance": {
+          "type": "integer",
+          "description": "0-100 maturity of this area in the package"
+        },
+        "security": {
+          "type": "integer",
+          "description": "0-100 maturity of this area in the package"
+        },
+        "accessibility": {
+          "type": "integer",
+          "description": "0-100 maturity of this area in the package"
+        },
+        "compliance": {
+          "type": "integer",
+          "description": "0-100 maturity of this area in the package"
+        },
+        "dataPrivacy": {
+          "type": "integer",
+          "description": "0-100 maturity of this area in the package"
+        },
+        "integration": {
+          "type": "integer",
+          "description": "0-100 maturity of this area in the package"
+        },
+        "reporting": {
+          "type": "integer",
+          "description": "0-100 maturity of this area in the package"
+        },
+        "errorHandling": {
+          "type": "integer",
+          "description": "0-100 maturity of this area in the package"
+        }
+      }
+    },
+    "requirementReviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirementId",
+          "scores",
+          "confidence",
+          "confidenceReasons",
+          "strengths",
+          "weaknesses",
+          "issues",
+          "professionalRewrite",
+          "rewriteScores"
+        ],
+        "properties": {
+          "requirementId": {
+            "type": "string",
+            "description": "the requirement id exactly as given, e.g. R3"
+          },
+          "scores": {
+            "$ref": "#/$defs/criteria"
+          },
+          "confidence": {
+            "type": "integer",
+            "description": "0-100: how confident you are that this requirement reflects a clearly stated, agreed, uncontested need"
+          },
+          "confidenceReasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "1-3 short reasons for the confidence level"
+          },
+          "strengths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "weaknesses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "description"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "ambiguity",
+                    "testability",
+                    "measurability",
+                    "atomicity",
+                    "completeness",
+                    "feasibility",
+                    "consistency",
+                    "assumption"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "professionalRewrite": {
+            "type": "string",
+            "description": "improved requirement; mark unknown figures as [TBC: ...]"
+          },
+          "rewriteScores": {
+            "$ref": "#/$defs/criteria"
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "area",
+          "severity",
+          "description",
+          "suggestion"
+        ],
+        "properties": {
+          "area": {
+            "type": "string",
+            "enum": [
+              "performance",
+              "security",
+              "audit-logging",
+              "accessibility",
+              "availability",
+              "data-privacy",
+              "compliance",
+              "reporting",
+              "integration",
+              "error-handling",
+              "business-rule",
+              "functional",
+              "acceptance-criteria",
+              "stakeholder",
+              "other"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "what is missing or wrong"
+          },
+          "suggestion": {
+            "type": "string",
+            "description": "the requirement or action to add"
+          }
+        }
+      }
+    },
+    "packageIssues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "requirementIds",
+          "description"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "duplicate",
+              "conflict",
+              "ambiguity"
+            ]
+          },
+          "requirementIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "buildBlockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "blocker",
+          "impact",
+          "requirementIds"
+        ],
+        "properties": {
+          "blocker": {
+            "type": "string",
+            "description": "what is undefined or unresolved"
+          },
+          "impact": {
+            "type": "string",
+            "description": "why development or testing cannot safely proceed"
+          },
+          "requirementIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "description": "issues that stop development starting safely; empty if none"
+    },
+    "seniorBaQuestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question",
+          "askWho"
+        ],
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "askWho": {
+            "type": "string",
+            "description": "the stakeholder or role best placed to answer"
+          }
+        }
+      },
+      "description": "5-8 questions a senior BA would ask next"
+    },
+    "seniorBaOpinion": {
+      "type": "string",
+      "description": "3-5 sentence professional commentary on the package"
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "weaknesses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "ordered by impact, most important first"
+    },
+    "readiness": {
+      "type": "string",
+      "description": "one sentence readiness verdict"
+    },
+    "executive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topRisks",
+        "decisionsRequired",
+        "recommendedAction"
+      ],
+      "properties": {
+        "topRisks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "top 3 delivery risks in plain business language"
+        },
+        "decisionsRequired": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "decisions a sponsor or stakeholder must make before build"
+        },
+        "recommendedAction": {
+          "type": "string",
+          "description": "the single next action, in one sentence"
+        }
+      }
+    }
+  },
+  "required": [
+    "categoryScores",
+    "maturity",
+    "requirementReviews",
+    "findings",
+    "packageIssues",
+    "buildBlockers",
+    "seniorBaQuestions",
+    "seniorBaOpinion",
+    "strengths",
+    "weaknesses",
+    "recommendations",
+    "readiness",
+    "executive"
+  ]
+}

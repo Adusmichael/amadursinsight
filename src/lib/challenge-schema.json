@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "challenges"
+  ],
+  "properties": {
+    "challenges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "perspective",
+          "challenge",
+          "coverage",
+          "explanation",
+          "requirementIds",
+          "suggestedRequirement"
+        ],
+        "properties": {
+          "perspective": {
+            "type": "string",
+            "enum": [
+              "architect",
+              "tester",
+              "product-owner",
+              "senior-ba",
+              "security",
+              "end-user",
+              "operations"
+            ]
+          },
+          "challenge": {
+            "type": "string",
+            "description": "the scenario or question, phrased as a challenge, e.g. 'What happens if Spine is offline when a valid NHS number is entered?'"
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "not-covered",
+              "partially-covered",
+              "untestable"
+            ]
+          },
+          "explanation": {
+            "type": "string",
+            "description": "why the current package does not answer it"
+          },
+          "requirementIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "related requirement ids, if any"
+          },
+          "suggestedRequirement": {
+            "type": "string",
+            "description": "a requirement or decision that would close it; use [TBC: ...] for unknown figures"
+          }
+        }
+      }
+    }
+  }
+}

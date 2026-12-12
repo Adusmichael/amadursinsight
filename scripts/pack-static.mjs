@@ -17,6 +17,10 @@ const copies = [
   ["deploy/generate.php", "out/api/generate.php"],
   ["src/lib/extraction-schema.json", "out/api/extraction-schema.json"],
   ["src/lib/system-prompt.txt", "out/api/system-prompt.txt"],
+  ["src/lib/review-schema.json", "out/api/review-schema.json"],
+  ["src/lib/review-prompt.txt", "out/api/review-prompt.txt"],
+  ["src/lib/challenge-schema.json", "out/api/challenge-schema.json"],
+  ["src/lib/challenge-prompt.txt", "out/api/challenge-prompt.txt"],
   ["deploy/amadursinsight-secrets.example.php", "out/amadursinsight-secrets.example.php"],
   ["deploy/htaccess.txt", "out/.htaccess"],
 ];

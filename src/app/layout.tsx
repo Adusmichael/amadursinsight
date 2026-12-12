@@ -23,9 +23,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AmadursInsight — Notes to Requirements",
+  title: "AmadursInsight: The AI Requirements Analyst",
   description:
-    "Turn messy stakeholder meeting notes into a structured, linked requirements draft — and see what breaks when a requirement changes.",
+    "Paste stakeholder notes, get build-ready requirements — then an AI senior BA reviews the package and tells you what will go wrong before development starts.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 Amadurs<span className="text-accent-ink">Insight</span>
               </span>
               <span className="hidden font-mono text-[0.62rem] uppercase tracking-[0.16em] text-ink-faint min-[420px]:inline">
-                notes &rarr; requirements
+                The AI Requirements Analyst
               </span>
             </Link>
             <Link

@@ -1,3 +1,5 @@
+import type { ChallengeSession, HealthReview } from "./health";
+
 /**
  * The document schema. The model returns this shape (Part B, section B4 of the
  * spec); the app validates it, then renders and edits it entirely in memory.
@@ -113,6 +115,10 @@ export interface RequirementsDoc {
   risks: LabeledItem[];
   assumptions: LabeledItem[];
   openQuestions: LabeledItem[];
+  /** Senior BA review (second model pass). Absent until the user runs it. */
+  review?: HealthReview | null;
+  /** Challenge session (third model pass). Absent until the user runs it. */
+  challenge?: ChallengeSession | null;
 }
 
 export function storyStatement(story: UserStory): string {

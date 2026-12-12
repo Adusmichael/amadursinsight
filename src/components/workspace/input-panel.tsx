@@ -56,15 +56,39 @@ export function InputPanel({
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="font-display text-[1.4rem] font-bold leading-tight tracking-tight text-ink sm:text-[1.7rem]">
-          Meeting notes to requirements
-        </h1>
-        <p className="mt-1.5 max-w-xl text-[0.95rem] leading-relaxed text-ink-soft">
-          Paste raw notes from a stakeholder meeting. You get back a structured first draft &mdash;
-          requirements, user stories, acceptance criteria, risks, assumptions, open questions &mdash;
-          with each item linked to its parent.
-        </p>
+      <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-end">
+        <div>
+          <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-accent-ink">
+            AmadursInsight: The AI Requirements Analyst
+          </span>
+          <h1 className="mt-1 font-display text-[1.6rem] font-bold leading-tight tracking-tight text-ink sm:text-[2rem]">
+            Paste stakeholder notes.
+            <br />
+            Get build-ready requirements.
+          </h1>
+          <p className="mt-2 max-w-xl text-[0.95rem] leading-relaxed text-ink-soft">
+            Then an AI senior Business Analyst reviews the package and tells you what will go wrong
+            before development starts. Like having a senior BA review your work in minutes.
+          </p>
+        </div>
+        <ul className="grid grid-cols-2 gap-x-5 gap-y-1 text-[0.84rem] text-ink md:grid-cols-1">
+          {[
+            "Requirements",
+            "User stories",
+            "Acceptance criteria",
+            "Traceability",
+            "Quality & confidence scores",
+            "Gap analysis",
+            "Build readiness review",
+          ].map((item) => (
+            <li key={item} className="flex items-center gap-1.5">
+              <span className="text-good" aria-hidden>
+                ✓
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="rounded-lg border border-rule bg-surface p-4">
