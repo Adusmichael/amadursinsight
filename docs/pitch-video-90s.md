@@ -50,7 +50,7 @@ Click **Generate requirements**.
 
 > "AI drafts. The BA decides. That's not the end of the business analyst — it's the upgrade. Try it live at community dot adusmichael dot com."
 
-**On-screen text:** `community.adusmichael.com`
+**On-screen text:** `amadursinsight.vercel.app`
 
 ---
 

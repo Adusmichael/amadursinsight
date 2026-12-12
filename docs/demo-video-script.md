@@ -1,14 +1,14 @@
 # AmadursInsight — Demo Video Script
 
 **Length:** ~3 min 30 s · **Format:** screen recording of the live app + voiceover (face-cam optional in the opening and close)
-**URL on screen throughout:** community.adusmichael.com
+**URL on screen throughout:** amadursinsight.vercel.app
 **Track:** Business Analysis — Tasks A + C shown live, B + D referenced
 
 ---
 
 ## Before you record
 
-- Open **community.adusmichael.com** in a clean browser window, zoom to 110–125% so text is readable on video.
+- Open **amadursinsight.vercel.app** in a clean browser window, zoom to 110–125% so text is readable on video.
 - Hard-refresh (Ctrl+F5) so you're on the latest build.
 - Have this backlog line ready to paste (it creates the conflict judges should see):
   > `TCK-101 — Cache patient referral records locally on the device so coordinators can keep working offline.`
@@ -90,12 +90,12 @@
 
 ## 7 · Close — the BA role evolves (3:10 – 3:30)
 
-**ON SCREEN:** You on camera, or the closing slide: *"AI redefines the BA profession. It doesn't remove it."* + **community.adusmichael.com**
+**ON SCREEN:** You on camera, or the closing slide: *"AI redefines the BA profession. It doesn't remove it."* + **amadursinsight.vercel.app**
 
 **VOICEOVER:**
 > "So the BA isn't replaced. The documenter becomes an **AI Requirements Architect**. The story writer becomes a **Strategic Facilitator**. The format checker becomes a **Quality Governor**.
 > First drafts in under a minute instead of hours. Zero silent conflict resolution. One hundred percent human sign-off before anything ships.
-> Everything you just saw is live, right now, at community.adusmichael.com. Please — try it yourself."
+> Everything you just saw is live, right now, at amadursinsight.vercel.app. Please — try it yourself."
 
 ---
 
