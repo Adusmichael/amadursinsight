@@ -1,5 +1,7 @@
 # AmadursInsight: The AI Requirements Analyst
 
+**[Try the live demo → amadursinsight.vercel.app](https://amadursinsight.vercel.app)**
+
 Paste raw stakeholder meeting notes (and, optionally, an existing backlog or
 ticket export), get back a structured **first-draft requirements document** —
 business goals, requirements (classified), conflicts between the notes and the
@@ -8,8 +10,41 @@ backlog, user stories, acceptance criteria, risks, assumptions, open questions
 every downstream story and criterion that now needs review. Conflicts are
 never silently resolved — each one gets a recommendation for who to ask.
 
-A single-feature portfolio project. See **Design decisions** (`/about`) for what
+A second AI pass then reviews the draft like a senior Business Analyst: a
+**Build Requirements Readiness Score**, build blockers, missing requirements and
+suggested rewrites. Nothing is signed off by the AI; a person confirms every
+change. See [Design decisions](https://amadursinsight.vercel.app/about) for what
 it deliberately leaves out and why.
+
+## Built for the 10Alytics Hackathon 2026
+
+Entered by **Pod Vega** in the **Business Analysis** track. The brief: turn raw
+stakeholder input into structured requirements, keep human oversight in the
+workflow, and show how AI redefines the BA role instead of replacing it.
+
+| Task | Deliverable |
+| --- | --- |
+| A. Requirements extraction prototype | [The live demo](https://amadursinsight.vercel.app) |
+| B. AS-IS and TO-BE workflow | [`process-maps.html`](docs/old-session/process-maps.html) |
+| C. Human-in-the-loop safeguards | [`safeguard-protocol.html`](docs/old-session/safeguard-protocol.html) |
+| D. BA reskilling strategy | [`reskilling-brief.html`](docs/old-session/reskilling-brief.html) |
+
+GitHub shows the HTML files as code. Download one and open it in a browser to
+see the finished page.
+
+## Try it in 3 steps
+
+1. Open **[amadursinsight.vercel.app](https://amadursinsight.vercel.app)**, choose
+   **Load a sample…**, pick a scenario and click **Generate requirements**
+   (usually 10–30 seconds).
+2. Read the draft while the senior BA review runs (about a minute and a half),
+   then check the readiness score, build blockers and **Executive view**.
+3. Click **Challenge this requirements package** to see what an architect,
+   tester and security reviewer would ask. Edit any requirement to see which
+   stories and criteria it affects.
+
+No account needed. Please don't paste confidential notes: they are sent to
+Anthropic's API for processing.
 
 ## Architecture
 
